@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>โปรแกรมวิเคราะห์สถิติหวยลาว</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header>
+      <p class="eyebrow">LAO LOTTERY STATIC WEB TOOL</p>
+      <h1>คำนวณเลขแนะนำงวดถัดไป</h1>
+      <p class="subtitle">กรอกผลย้อนหลังเพื่อคำนวณเลขที่มีน้ำหนักสูงจากความถี่และความใหม่ของข้อมูล ผลลัพธ์เป็นเพียงการวิเคราะห์เชิงสถิติ ไม่รับประกันผลรางวัล</p>
+    </header>
+
+    <section class="panel input-panel">
+      <div class="panel-heading">
+        <div>
+          <h2>ข้อมูลย้อนหลัง</h2>
+          <p>บรรทัดละ 1 งวด กรอกเฉพาะตัวเลขหรือรูปแบบ <code>วันที่,เลข</code></p>
+        </div>
+        <button id="clearButton" class="button secondary" type="button">ล้างข้อมูล</button>
+      </div>
+      <textarea id="historyInput" rows="12" placeholder="ตัวอย่าง&#10;2026-12-17,1234&#10;2026-12-16,9087&#10;5678"></textarea>
+      <div class="actions">
+        <button id="analyzeButton" class="button primary" type="button">คำนวณเลขงวดถัดไป</button>
+        <button id="importButton" class="button secondary" type="button">โหลดข้อมูล Sanook</button>
+        <span id="inputError" class="error" role="alert"></span>
+      </div>
+      <p id="importStatus" class="import-status" role="status"></p>
+    </section>
+
+    <section id="results" class="results" hidden>
+      <div class="prediction-grid">
+        <article class="prediction-card prediction-4">
+          <p class="prediction-label">เลขแนะนำ 4 หลัก</p>
+          <strong id="nextPrediction4">-</strong>
+          <span id="predictionPercent4" class="prediction-percent">-</span>
+        </article>
+        <article class="prediction-card prediction-3">
+          <p class="prediction-label">เลขแนะนำ 3 หลัก</p>
+          <strong id="nextPrediction3">-</strong>
+          <span id="predictionPercent3" class="prediction-percent">-</span>
+        </article>
+        <article class="prediction-card prediction-2">
+          <p class="prediction-label">เลขแนะนำ 2 หลัก</p>
+          <strong id="nextPrediction2">-</strong>
+          <span id="predictionPercent2" class="prediction-percent">-</span>
+        </article>
+      </div>
+      <p id="predictionNote" class="prediction-note"></p>
+
+      <article class="panel quality-panel">
+        <h2>ทดสอบสูตรแบบย้อนหลัง (Walk-forward)</h2>
+        <p class="subtitle">ใช้เฉพาะงวดก่อนหน้าเพื่อทำนายงวดถัดไป แล้วเทียบกับผลจริง ไม่ใช่การรับประกันผลรางวัล</p>
+        <div class="quality-grid">
+          <div><span>จำนวนตัวอย่างทดสอบ</span><strong id="backtestSample">0</strong></div>
+          <div><span>ทายเลข 4 หลักตรง</span><strong id="backtestHitRate">-</strong></div>
+          <div><span>สถานะข้อมูล</span><strong id="backtestStatus">-</strong></div>
+        </div>
+      </article>
+
+      <article class="panel alternatives-panel">
+        <h2>เลขสำรอง 4 หลักที่ยังไม่เคยออกครบ</h2>
+        <p class="subtitle">เรียงตามคะแนนเทียบ และแสดงเปอร์เซ็นต์เทียบกับเลขอันดับ 1</p>
+        <div id="predictionAlternatives" class="alternative-list"></div>
+      </article>
+
+      <div class="summary-grid">
+        <article class="metric"><span>จำนวนงวดที่อ่านได้</span><strong id="drawCount">0</strong></article>
+        <article class="metric"><span>เลข 4 หลักที่พบ</span><strong id="fourDigitCount">0</strong></article>
+        <article class="metric"><span>เลขซ้ำมากที่สุด</span><strong id="topNumber">-</strong></article>
+      </div>
+
+      <div class="result-grid">
+        <article class="panel">
+          <h2>เลข 2 หลักที่มีน้ำหนักสูง</h2>
+          <div id="twoDigitList" class="number-list"></div>
+        </article>
+        <article class="panel">
+          <h2>เลข 3 หลักที่มีน้ำหนักสูง</h2>
+          <div id="threeDigitList" class="number-list"></div>
+        </article>
+        <article class="panel">
+          <h2>เลข 4 หลักที่มีน้ำหนักสูง</h2>
+          <div id="fourDigitList" class="number-list"></div>
+        </article>
+      </div>
+
+      <article class="panel">
+        <h2>บันทึกงวดที่อ่านได้</h2>
+        <div id="drawTable" class="table-wrap"></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

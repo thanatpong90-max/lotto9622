@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>คำนวณหวยฮานอยจากสถิติย้อนหลัง</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <nav class="tool-nav">
+      <a href="index.html">หวยลาว</a>
+      <a href="hanoi.html" aria-current="page">หวยฮานอย</a>
+    </nav>
+
+    <header>
+      <p class="eyebrow">HANOI LOTTERY STATIC TOOL</p>
+      <h1>คำนวณหวยฮานอยปกติ</h1>
+      <p class="subtitle">วิเคราะห์ 3 ตัวบนและ 2 ตัวล่างแยกกัน แล้วคำนวณเลข 1 ตัวจากเลขสุดท้ายของทั้งสองชุด ข้อมูลจาก <a href="https://exphuay.com/backward/minhngoc" target="_blank" rel="noopener noreferrer">exphuay.com</a> ผลลัพธ์เป็นสถิติ ไม่รับประกันผลรางวัล</p>
+    </header>
+
+    <section class="panel input-panel">
+      <div class="panel-heading">
+        <div>
+          <h2>ข้อมูลย้อนหลังหวยฮานอย</h2>
+          <p>บรรทัดละ 1 งวด รูปแบบ <code>วันที่,3 ตัวบน,2 ตัวล่าง</code></p>
+        </div>
+        <button id="clearButton" class="button secondary" type="button">ล้างข้อมูล</button>
+      </div>
+      <textarea id="historyInput" rows="12" placeholder="ตัวอย่าง&#10;2026-12-17,737,87&#10;2026-12-16,379,41&#10;241,82"></textarea>
+      <div class="actions">
+        <button id="analyzeButton" class="button primary" type="button">คำนวณเลขงวดถัดไป</button>
+        <button id="importButton" class="button secondary" type="button">โหลดข้อมูลย้อนหลัง</button>
+        <span id="inputError" class="error" role="alert"></span>
+      </div>
+      <p id="importStatus" class="import-status" role="status"></p>
+    </section>
+
+    <section id="results" class="results" hidden>
+      <div class="prediction-grid hanoi-grid">
+        <article class="prediction-card prediction-4">
+          <p class="prediction-label">เลขแนะนำ 3 ตัวบน</p>
+          <strong id="predictionTop">-</strong>
+          <span id="predictionTopPercent" class="prediction-percent">-</span>
+        </article>
+        <article class="prediction-card prediction-3">
+          <p class="prediction-label">เลขแนะนำ 2 ตัวล่าง</p>
+          <strong id="predictionBottom">-</strong>
+          <span id="predictionBottomPercent" class="prediction-percent">-</span>
+        </article>
+        <article class="prediction-card prediction-2">
+          <p class="prediction-label">เลขแนะนำ 1 ตัว</p>
+          <strong id="predictionOne">-</strong>
+          <span id="predictionOnePercent" class="prediction-percent">-</span>
+        </article>
+      </div>
+      <p id="predictionNote" class="prediction-note"></p>
+
+      <article class="panel quality-panel">
+        <h2>ทดสอบสูตรแบบย้อนหลัง (Walk-forward)</h2>
+        <p class="subtitle">ใช้ข้อมูล 30 งวดแรกเป็นฐาน แล้วทำนายทีละงวดและเทียบผลจริง</p>
+        <div class="quality-grid">
+          <div><span>ตัวอย่างทดสอบ</span><strong id="backtestSample">0</strong></div>
+          <div><span>3 ตัวบน ทายตรง Top 1</span><strong id="topHitRate">-</strong></div>
+          <div><span>2 ตัวล่าง ทายตรง Top 1</span><strong id="bottomHitRate">-</strong></div>
+          <div><span>3 ตัวบน ทายตรง Top 5</span><strong id="topFiveHitRate">-</strong></div>
+          <div><span>2 ตัวล่าง ทายตรง Top 5</span><strong id="bottomFiveHitRate">-</strong></div>
+          <div><span>1 ตัว ทายตรง Top 3</span><strong id="oneTopThreeHitRate">-</strong></div>
+        </div>
+      </article>
+
+      <div class="result-grid hanoi-alternatives">
+        <article class="panel">
+          <h2>เลขสำรอง 3 ตัวบน</h2>
+          <div id="topAlternatives" class="number-list"></div>
+        </article>
+        <article class="panel">
+          <h2>เลขสำรอง 2 ตัวล่าง</h2>
+          <div id="bottomAlternatives" class="number-list"></div>
+        </article>
+        <article class="panel">
+          <h2>เลขสำรอง 1 ตัว</h2>
+          <div id="oneAlternatives" class="number-list"></div>
+        </article>
+      </div>
+
+      <article class="panel">
+        <h2>บันทึกงวดที่อ่านได้</h2>
+        <div id="drawTable" class="table-wrap"></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="hanoi-script.js"></script>
+</body>
+</html>

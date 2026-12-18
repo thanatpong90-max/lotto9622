@@ -4,10 +4,10 @@
 
 ## วิธีใช้งาน
 
-1. อัปโหลด `index.html`, `hanoi.html`, `styles.css`, `script.js`, `hanoi-script.js`, `fetch-live.php`, `.htaccess`, `sanook-data.json`, `hanoi-data.json` และ `favicon.ico`
-2. กรอกผลย้อนหลัง โดยบรรทัดละ 1 งวด
-3. กด `โหลดข้อมูล Sanook` เพื่อโหลดข้อมูลสำรอง 100 งวด หรือกรอกข้อมูลเอง
-4. กด `คำนวณเลขงวดถัดไป`
+1. อัปโหลดไฟล์ทั้งหมดใน `lotto-static.zip` ไปยัง repository ที่ใช้ GitHub Pages
+2. เปิดแทบ Actions ใน GitHub แล้วรัน workflow `Update lottery data` ครั้งแรก
+3. กด `คำนวณจากสถิติ` เพื่อโหลดข้อมูลล่าสุดจาก `sanook-data.json` หรือ `hanoi-data.json`
+4. Workflow จะรันทุกวันและอัปเดตข้อมูลอัตโนมัติ
 
 รูปแบบข้อมูลที่รองรับ:
 
@@ -17,4 +17,4 @@
 5678
 ```
 
-การคำนวณทำงานในเบราว์เซอร์และบันทึกข้อมูลใน localStorage ปุ่มคำนวณจากสถิติจะเรียก `fetch-live.php` เพื่อดึงข้อมูลล่าสุดจาก Sanook หรือ exphuay.com หากดึงสดไม่สำเร็จจะใช้ไฟล์สำรอง `sanook-data.json` หรือ `hanoi-data.json` โดยอัตโนมัติ `.htaccess` บังคับให้ Apache ประมวลผลไฟล์ PHP Hosting ต้องเปิด PHP สำหรับการดึงสด ผลลัพธ์เป็นเพียงสถิติ ไม่รับประกันผลรางวัล
+GitHub Pages ไม่สามารถรัน PHP จึงใช้ GitHub Actions ดึงข้อมูลจาก Sanook และ exphuay.com ทุกวัน แล้วอัปเดต `sanook-data.json` และ `hanoi-data.json` โดยอัตโนมัติ การคำนวณทำงานในเบราว์เซอร์และบันทึกข้อมูลใน localStorage ผลลัพธ์เป็นเพียงสถิติ ไม่รับประกันผลรางวัล

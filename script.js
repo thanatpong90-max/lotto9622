@@ -319,24 +319,17 @@ async function importSanook() {
   errorBox.textContent = "";
 
   try {
-    let data;
-    let usingFallback = false;
-
-    try {
-      data = await fetchJson("fetch-live.php?source=lao");
-    } catch (liveError) {
-      usingFallback = true;
-      data = await fetchJson("sanook-data.json");
-    }
+    const data = await fetchJson(
+      `sanook-data.json?ts=${Date.now()}`
+    );
 
     if (!Array.isArray(data.records) || data.records.length === 0) {
       throw new Error("ไม่พบเลข 4 หลักที่อ่านได้จาก Sanook");
     }
 
     mergeImportedRecords(data.records);
-    importStatus.textContent = usingFallback
-      ? `ดึงสดไม่สำเร็จ ใช้ข้อมูลสำรอง ${data.count} งวด`
-      : `โหลดข้อมูลสด ${data.count} งวดจาก Sanook แล้ว`;
+    importStatus.textContent =
+      `โหลดข้อมูลล่าสุด ${data.count} งวดจาก Sanook แล้ว`;
     localStorage.setItem("lotto-history", input.value);
     analyze();
   } catch (error) {

@@ -267,24 +267,17 @@ async function importHanoi() {
   errorBox.textContent = "";
 
   try {
-    let data;
-    let usingFallback = false;
-
-    try {
-      data = await fetchJson("fetch-live.php?source=hanoi");
-    } catch (liveError) {
-      usingFallback = true;
-      data = await fetchJson("hanoi-data.json");
-    }
+    const data = await fetchJson(
+      `hanoi-data.json?ts=${Date.now()}`
+    );
 
     if (!Array.isArray(data.records) || data.records.length === 0) {
       throw new Error("ไม่พบข้อมูลหวยฮานอย");
     }
 
     mergeImportedRecords(data.records);
-    importStatus.textContent = usingFallback
-      ? `ดึงสดไม่สำเร็จ ใช้ข้อมูลสำรอง ${data.count} งวด`
-      : `โหลดข้อมูลสด ${data.count} งวดจาก exphuay.com แล้ว`;
+    importStatus.textContent =
+      `โหลดข้อมูลล่าสุด ${data.count} งวดจาก exphuay.com แล้ว`;
     localStorage.setItem("hanoi-history", input.value);
     analyze();
   } catch (error) {

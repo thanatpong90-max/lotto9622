@@ -267,33 +267,47 @@ async function importHanoi() {
   errorBox.textContent = "";
 
   try {
-    let response = await fetch("fetch-live.php?source=hanoi", {
-      headers: { Accept: "application/json" },
-    });
-    let data = await response.json();
+    let data;
+    let usingFallback = false;
 
-    if (!response.ok || !Array.isArray(data.records)) {
-      response = await fetch("hanoi-data.json", {
-        headers: { Accept: "application/json" },
-      });
-      data = await response.json();
+    try {
+      data = await fetchJson("fetch-live.php?source=hanoi");
+    } catch (liveError) {
+      usingFallback = true;
+      data = await fetchJson("hanoi-data.json");
     }
 
-    if (!response.ok) {
-      throw new Error(data.error || "โหลดข้อมูลไม่สำเร็จ");
-    }
     if (!Array.isArray(data.records) || data.records.length === 0) {
       throw new Error("ไม่พบข้อมูลหวยฮานอย");
     }
 
     mergeImportedRecords(data.records);
-    importStatus.textContent =
-      `โหลดข้อมูล ${data.count} งวดจาก exphuay.com แล้ว`;
+    importStatus.textContent = usingFallback
+      ? `ดึงสดไม่สำเร็จ ใช้ข้อมูลสำรอง ${data.count} งวด`
+      : `โหลดข้อมูลสด ${data.count} งวดจาก exphuay.com แล้ว`;
     localStorage.setItem("hanoi-history", input.value);
     analyze();
   } catch (error) {
     importStatus.textContent = "";
     errorBox.textContent = error.message;
+  }
+
+}
+
+async function fetchJson(url) {
+  const response = await fetch(url, {
+    headers: { Accept: "application/json" },
+  });
+  const text = await response.text();
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    throw new Error("เซิร์ฟเวอร์ไม่ได้ตอบกลับ JSON");
   }
 }
 

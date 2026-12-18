@@ -4,7 +4,7 @@
 
 ## วิธีใช้งาน
 
-1. อัปโหลด `index.html`, `hanoi.html`, `styles.css`, `script.js`, `hanoi-script.js`, `fetch-live.php`, `sanook-data.json`, `hanoi-data.json` และ `favicon.ico`
+1. อัปโหลด `index.html`, `hanoi.html`, `styles.css`, `script.js`, `hanoi-script.js`, `fetch-live.php`, `.htaccess`, `sanook-data.json`, `hanoi-data.json` และ `favicon.ico`
 2. กรอกผลย้อนหลัง โดยบรรทัดละ 1 งวด
 3. กด `โหลดข้อมูล Sanook` เพื่อโหลดข้อมูลสำรอง 100 งวด หรือกรอกข้อมูลเอง
 4. กด `คำนวณเลขงวดถัดไป`
@@ -17,4 +17,4 @@
 5678
 ```
 
-การคำนวณทำงานในเบราว์เซอร์และบันทึกข้อมูลใน localStorage ปุ่มคำนวณจากสถิติจะเรียก `fetch-live.php` เพื่อดึงข้อมูลล่าสุดจาก Sanook หรือ exphuay.com หากดึงสดไม่สำเร็จจะใช้ไฟล์สำรอง `sanook-data.json` หรือ `hanoi-data.json` โดยอัตโนมัติ Hosting ต้องเปิด PHP สำหรับการดึงสด ผลลัพธ์เป็นเพียงสถิติ ไม่รับประกันผลรางวัล
+การคำนวณทำงานในเบราว์เซอร์และบันทึกข้อมูลใน localStorage ปุ่มคำนวณจากสถิติจะเรียก `fetch-live.php` เพื่อดึงข้อมูลล่าสุดจาก Sanook หรือ exphuay.com หากดึงสดไม่สำเร็จจะใช้ไฟล์สำรอง `sanook-data.json` หรือ `hanoi-data.json` โดยอัตโนมัติ `.htaccess` บังคับให้ Apache ประมวลผลไฟล์ PHP Hosting ต้องเปิด PHP สำหรับการดึงสด ผลลัพธ์เป็นเพียงสถิติ ไม่รับประกันผลรางวัล

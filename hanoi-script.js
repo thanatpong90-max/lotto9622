@@ -191,15 +191,15 @@ function analyze() {
     return;
   }
 
-  draws.sort((a, b) => a.date.localeCompare(b.date));
   if (invalidLines.length) {
     errorBox.textContent = `ข้ามบรรทัดที่อ่านไม่ได้: ${invalidLines.join(", ")}`;
   }
 
-  const topCandidates = buildCandidateScores(draws, "top", 3);
-  const bottomCandidates = buildCandidateScores(draws, "bottom", 2);
-  const oneCandidates = buildOneDigitScores(draws);
-  const quality = backtest(draws);
+  const chronologicalDraws = [...draws].reverse();
+  const topCandidates = buildCandidateScores(chronologicalDraws, "top", 3);
+  const bottomCandidates = buildCandidateScores(chronologicalDraws, "bottom", 2);
+  const oneCandidates = buildOneDigitScores(chronologicalDraws);
+  const quality = backtest(chronologicalDraws);
 
   document.querySelector("#predictionTop").textContent = topCandidates[0].number;
   document.querySelector("#predictionBottom").textContent = bottomCandidates[0].number;
@@ -257,7 +257,7 @@ function mergeImportedRecords(records) {
   });
 
   input.value = [...unique.values()]
-    .sort((a, b) => a.date.localeCompare(b.date))
+    .sort((a, b) => b.date.localeCompare(a.date))
     .map((entry) => `${entry.date},${entry.top},${entry.bottom}`)
     .join("\n");
 }
@@ -267,10 +267,17 @@ async function importHanoi() {
   errorBox.textContent = "";
 
   try {
-    const response = await fetch("hanoi-data.json", {
+    let response = await fetch("fetch-live.php?source=hanoi", {
       headers: { Accept: "application/json" },
     });
-    const data = await response.json();
+    let data = await response.json();
+
+    if (!response.ok || !Array.isArray(data.records)) {
+      response = await fetch("hanoi-data.json", {
+        headers: { Accept: "application/json" },
+      });
+      data = await response.json();
+    }
 
     if (!response.ok) {
       throw new Error(data.error || "โหลดข้อมูลไม่สำเร็จ");

@@ -243,11 +243,12 @@ function analyze() {
     errorBox.textContent = `ข้ามบรรทัดที่อ่านไม่ได้: ${invalidLines.join(", ")}`;
   }
 
-  const twoScores = weightedScores(draws, 2);
-  const threeScores = weightedScores(draws, 3);
-  const fourScores = weightedScores(draws, 4);
-  const predictions = buildPrediction(draws);
-  const backtest = backtestFourDigit(draws);
+  const chronologicalDraws = [...draws].reverse();
+  const twoScores = weightedScores(chronologicalDraws, 2);
+  const threeScores = weightedScores(chronologicalDraws, 3);
+  const fourScores = weightedScores(chronologicalDraws, 4);
+  const predictions = buildPrediction(chronologicalDraws);
+  const backtest = backtestFourDigit(chronologicalDraws);
   const topHistorical = [fourScores, threeScores, twoScores]
     .find((entries) => entries.length > 0)?.[0];
 
@@ -305,10 +306,10 @@ function mergeImportedRecords(records) {
 
   const dated = [...unique.values()]
     .filter((entry) => entry.date)
-    .sort((a, b) => a.date.localeCompare(b.date));
+    .sort((a, b) => b.date.localeCompare(a.date));
   const undated = [...unique.values()].filter((entry) => !entry.date);
 
-  input.value = [...undated, ...dated]
+  input.value = [...dated, ...undated]
     .map((entry) => entry.date ? `${entry.date},${entry.number}` : entry.number)
     .join("\n");
 }
@@ -318,10 +319,17 @@ async function importSanook() {
   errorBox.textContent = "";
 
   try {
-    const response = await fetch("sanook-data.json", {
+    let response = await fetch("fetch-live.php?source=lao", {
       headers: { Accept: "application/json" },
     });
-    const data = await response.json();
+    let data = await response.json();
+
+    if (!response.ok || !Array.isArray(data.records)) {
+      response = await fetch("sanook-data.json", {
+        headers: { Accept: "application/json" },
+      });
+      data = await response.json();
+    }
 
     if (!response.ok) {
       throw new Error(data.error || "ดึงข้อมูลไม่สำเร็จ");
@@ -332,7 +340,7 @@ async function importSanook() {
 
     mergeImportedRecords(data.records);
     importStatus.textContent =
-      `โหลดข้อมูล ${data.count} งวดจากไฟล์สำรอง Sanook แล้ว`;
+      `โหลดข้อมูล ${data.count} งวดจาก Sanook แล้ว`;
     localStorage.setItem("lotto-history", input.value);
     analyze();
   } catch (error) {

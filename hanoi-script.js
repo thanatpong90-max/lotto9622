@@ -267,17 +267,17 @@ async function importHanoi() {
   errorBox.textContent = "";
 
   try {
-    const data = await fetchJson(
-      `hanoi-data.json?ts=${Date.now()}`
-    );
+    const { data, live } = await fetchLatestData("hanoi", "hanoi-data.json");
 
     if (!Array.isArray(data.records) || data.records.length === 0) {
       throw new Error("ไม่พบข้อมูลหวยฮานอย");
     }
 
     mergeImportedRecords(data.records);
-    importStatus.textContent =
-      `โหลดข้อมูลล่าสุด ${data.count} งวดจาก exphuay.com แล้ว`;
+    const latestDate = getLatestRecordDate(data.records);
+    importStatus.textContent = live
+      ? `ดึงข้อมูลสด ${data.records.length} งวดจาก exphuay.com สำเร็จ (งวดล่าสุด ${latestDate})`
+      : `เชื่อมต่อข้อมูลสดไม่ได้ ใช้ข้อมูลสำรอง ${data.records.length} งวด (อัปเดต ${formatFetchedAt(data.fetchedAt)}; งวดล่าสุด ${latestDate})`;
     localStorage.setItem("hanoi-history", input.value);
     analyze();
   } catch (error) {
@@ -285,6 +285,44 @@ async function importHanoi() {
     errorBox.textContent = error.message;
   }
 
+}
+
+async function fetchLatestData(source, fallbackUrl) {
+  let liveError;
+  try {
+    return {
+      data: await fetchJson(`fetch-live.php?source=${source}&ts=${Date.now()}`),
+      live: true,
+    };
+  } catch (error) {
+    liveError = error;
+  }
+
+  try {
+    return {
+      data: await fetchJson(`${fallbackUrl}?ts=${Date.now()}`),
+      live: false,
+    };
+  } catch (fallbackError) {
+    throw new Error(
+      `ดึงข้อมูลสดไม่สำเร็จ (${liveError.message}) และโหลดข้อมูลสำรองไม่สำเร็จ (${fallbackError.message})`
+    );
+  }
+}
+
+function getLatestRecordDate(records) {
+  return records
+    .map((record) => record.date)
+    .filter((date) => /^\d{4}-\d{2}-\d{2}$/.test(date || ""))
+    .sort()
+    .pop() || "-";
+}
+
+function formatFetchedAt(value) {
+  const timestamp = Date.parse(value);
+  return Number.isNaN(timestamp)
+    ? "ไม่ทราบเวลา"
+    : new Date(timestamp).toLocaleString("th-TH");
 }
 
 async function fetchJson(url) {

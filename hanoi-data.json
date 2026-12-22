@@ -1,8 +1,28 @@
 {
-    "source": "https://exphuay.com/backward/minhngoc",
-    "fetchedAt": "2026-12-18T01:47:57+00:00",
+    "source": "https://www.minhngoc.net.vn/ket-qua-xo-so/mien-bac.html",
+    "fetchedAt": "2026-12-22T06:16:37+00:00",
     "count": 120,
     "records": [
+        {
+            "date": "2026-12-21",
+            "top": "735",
+            "bottom": "32"
+        },
+        {
+            "date": "2026-12-20",
+            "top": "795",
+            "bottom": "02"
+        },
+        {
+            "date": "2026-12-19",
+            "top": "347",
+            "bottom": "76"
+        },
+        {
+            "date": "2026-12-18",
+            "top": "203",
+            "bottom": "00"
+        },
         {
             "date": "2026-12-17",
             "top": "737",
@@ -582,26 +602,6 @@
             "date": "2026-08-24",
             "top": "917",
             "bottom": "86"
-        },
-        {
-            "date": "2026-08-23",
-            "top": "938",
-            "bottom": "26"
-        },
-        {
-            "date": "2026-08-22",
-            "top": "213",
-            "bottom": "00"
-        },
-        {
-            "date": "2026-08-21",
-            "top": "533",
-            "bottom": "99"
-        },
-        {
-            "date": "2026-08-20",
-            "top": "523",
-            "bottom": "02"
         }
     ]
 }

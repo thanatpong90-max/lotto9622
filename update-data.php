@@ -1,12 +1,21 @@
 <?php
 declare(strict_types=1);
 
-function fetchUrl(string $url, string $method = 'GET', ?string $payload = null): string|false
+function fetchUrl(
+    string $url,
+    string $method = 'GET',
+    ?string $payload = null,
+    ?string $referer = null
+): string|false
 {
-    $headers = "User-Agent: Mozilla/5.0 (compatible; LottoDataUpdater/1.0)\r\n";
-    $headers .= "Accept: text/html,application/json\r\n";
+    $headers = "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\r\n";
+    $headers .= "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\r\n";
+    $headers .= "Accept-Language: th-TH,th;q=0.9,en-US;q=0.8,en;q=0.7\r\n";
     if ($payload !== null) {
         $headers .= "Content-Type: application/json\r\n";
+    }
+    if ($referer !== null) {
+        $headers .= "Referer: {$referer}\r\n";
     }
 
     $context = stream_context_create([
@@ -111,15 +120,20 @@ GRAPHQL;
 function updateHanoi(): void
 {
     $records = [];
+    $lastResponse = '';
 
     for ($page = 1; $page <= 4; $page += 1) {
         $html = fetchUrl(
-            'https://exphuay.com/backward/minhngoc?page=' . $page
+            'https://exphuay.com/backward/minhngoc?page=' . $page,
+            'GET',
+            null,
+            'https://exphuay.com/backward/minhngoc'
         );
 
         if ($html === false) {
             throw new RuntimeException("Cannot fetch Hanoi page {$page}");
         }
+        $lastResponse = $html;
 
         preg_match_all(
             '/href="\/result\/minhngoc\?date=(\d{4}-\d{2}-\d{2})".{0,3500}?>(\d{3})<\/span>.*?>?(\d{2})<\/span>/s',
@@ -138,7 +152,13 @@ function updateHanoi(): void
     }
 
     if (!$records) {
-        throw new RuntimeException('No Hanoi lottery records found');
+        preg_match('/<title[^>]*>(.*?)<\/title>/is', $lastResponse, $titleMatch);
+        $responseTitle = isset($titleMatch[1])
+            ? trim(html_entity_decode(strip_tags($titleMatch[1]), ENT_QUOTES | ENT_HTML5, 'UTF-8'))
+            : 'missing page title';
+        throw new RuntimeException(
+            "No Hanoi lottery records found; source response title: {$responseTitle}"
+        );
     }
 
     writeJson('hanoi-data.json', [

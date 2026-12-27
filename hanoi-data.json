@@ -1,8 +1,13 @@
 {
     "source": "https://www.minhngoc.net.vn/ket-qua-xo-so/mien-bac.html",
-    "fetchedAt": "2026-12-27T03:07:23+00:00",
+    "fetchedAt": "2026-12-27T12:15:27+00:00",
     "count": 120,
     "records": [
+        {
+            "date": "2026-12-27",
+            "top": "568",
+            "bottom": "81"
+        },
         {
             "date": "2026-12-26",
             "top": "936",
@@ -597,11 +602,6 @@
             "date": "2026-08-30",
             "top": "772",
             "bottom": "85"
-        },
-        {
-            "date": "2026-08-29",
-            "top": "737",
-            "bottom": "83"
         }
     ]
 }

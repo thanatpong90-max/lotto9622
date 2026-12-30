@@ -1,8 +1,12 @@
 {
     "source": "https://graph.sanook.com/",
-    "fetchedAt": "2026-12-30T13:17:54+00:00",
-    "count": 99,
+    "fetchedAt": "2026-12-30T20:57:22+00:00",
+    "count": 100,
     "records": [
+        {
+            "date": "2026-12-30",
+            "number": "1496"
+        },
         {
             "date": "2026-12-29",
             "number": "1649"
